@@ -12,14 +12,14 @@ pub struct GetACommit {
 	/// repo	string	path
 	#[builder(setter(into))]
 	pub repo: String,
-	// ref	string	path
-	// ref+ parameter
+	/// ref	string	path
+	/// ref+ parameter
 	#[builder(setter(into))]
 	pub r#ref: String,
 }
 impl GithubApi<()> for GetACommit {
 	const HTTP_METHOD: HttpMethod = HttpMethod::GET;
-	const PATH: &'static str = "/repos/{owner}/{repo}/commits/{r#ref}";
+	const PATH: &'static str = "/repos/{owner}/{repo}/commits/{ref}";
 	const ACCEPT: &'static str = "application/vnd.github.v3+json";
 
 	fn build_uri(&self) -> Uri {
